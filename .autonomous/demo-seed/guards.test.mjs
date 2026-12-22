@@ -67,3 +67,9 @@ test("gives the server an isolated home and none of the caller's secrets", () =>
     assert.ok(env[key].startsWith(demo.home), `${key} is not isolated: ${env[key]}`);
   }
 });
+
+test("uses one spelling of the drive letter however the checkout is given", { skip: process.platform !== "win32" }, () => {
+  const checkout = scratchCheckout();
+  const lowercase = checkout.replace(/^[A-Z]:/, (drive) => drive.toLowerCase());
+  assert.equal(resolveDemo({ checkout: lowercase }).root, resolveDemo({ checkout }).root);
+});

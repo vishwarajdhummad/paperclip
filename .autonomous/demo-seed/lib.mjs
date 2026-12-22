@@ -11,7 +11,8 @@ const OS_VARIABLES = new Set([
 ]);
 
 export function resolveDemo({ checkout, port = 3310, pgPort = 54410 } = {}) {
-  const base = path.resolve(checkout || path.join(import.meta.dirname, "../.."));
+  // A lowercase drive letter makes Paperclip treat the fixture's saved URL as another repository.
+  const base = path.resolve(checkout || path.join(import.meta.dirname, "../..")).replace(/^[a-z]:/, (drive) => drive.toUpperCase());
   const root = path.join(base, "tmp", "demo");
   const home = path.join(root, "home");
   const instance = path.join(home, "instances", "demo");

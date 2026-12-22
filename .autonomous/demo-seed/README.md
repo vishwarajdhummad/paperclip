@@ -21,6 +21,7 @@ Add `--ui dev` to serve the board. The server stops itself after 60 minutes;
 
 ```sh
 node --test .autonomous/demo-seed/guards.test.mjs   # safety guards, under a second
+node --test .autonomous/demo-seed/windows.test.mjs  # opens no windows on Windows
 node --test .autonomous/demo-seed/smoke.test.mjs    # live server and a real agent run
 node --test .autonomous/demo-seed/ui.test.mjs       # the board in Chrome
 ```

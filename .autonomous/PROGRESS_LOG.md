@@ -26,3 +26,17 @@ Append only. Newest entry last.
 - **Automated:** `guards.test.mjs` 6 of 6. No product code changed, so no repository tests were run.
 - **PR:** none. **Merged to `main`:** loop files only.
 - **Next:** test PR #24188 live.
+
+## 2026-12-22, iteration 3: K1 (covered_by_open_pr)
+
+- **Upstream verdict:** open PR #24188 fixes the root cause. No duplicate PR opened.
+- **Demo Company:** `k1.scenarios.mjs` 7 of 7 on `5bf308cfc6` plus the PR. An earlier run failed 5 of 7 because the
+  checkout was given as `d:` instead of `D:`; the demo scripts now normalise the drive letter.
+- **Automated:** the PR's three test files, 67 passed and 1 skipped, before and after the merge.
+  `guards.test.mjs` 7 of 7, `windows.test.mjs` 1 of 1.
+- **Demo fix:** the server opened console windows on the desktop. It now has one hidden console. A watcher saw no new
+  window during a full scenario run.
+- **Typecheck:** `pnpm --filter @paperclipai/server typecheck` passed on `main`.
+- **Not run:** `pnpm verify`, build, `smoke.test.mjs`, `ui.test.mjs`.
+- **PR:** none. **`origin/main`:** upstream synced to `5bf308cfc6`, then #24188 merged as `80bbb859e7`.
+- **Next:** K4
