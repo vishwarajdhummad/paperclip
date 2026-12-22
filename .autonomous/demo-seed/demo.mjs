@@ -10,6 +10,7 @@ import { startDatabase, stopDatabase } from "./database.mjs";
 import { COMPANY_NAME, seedDemo } from "./seed.mjs";
 
 const SERVER_SCRIPT = path.join(import.meta.dirname, "server.mjs");
+const LAUNCH_SCRIPT = path.join(import.meta.dirname, "launch.mjs");
 
 function writeConfig(demo, connectionString) {
   const masterKey = path.join(demo.instance, "secrets", "master.key");
@@ -48,7 +49,7 @@ export async function up(demo, { ui = "off", maxMinutes = 60 } = {}) {
   const log = fs.openSync(demo.logFile, "w");
   const child = spawn(
     process.execPath,
-    ["--import", pathToFileURL(loader).href, SERVER_SCRIPT, demo.checkout, demo.stateFile, demo.stopFile, String(maxMinutes)],
+    [LAUNCH_SCRIPT, "--import", pathToFileURL(loader).href, SERVER_SCRIPT, demo.checkout, demo.stateFile, demo.stopFile, String(maxMinutes)],
     { cwd: path.join(demo.checkout, "server"), env: serverEnv(demo, process.env, ui), stdio: ["ignore", log, log], detached: true, windowsHide: true },
   );
   fs.closeSync(log);
