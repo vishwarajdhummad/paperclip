@@ -282,6 +282,7 @@ import {
   normalizeIssueExecutionPolicy,
 } from "./issue-execution-policy.js";
 import { assertQualityReviewPolicyMutation, assertQualityReviewPolicyReuse, assertRequiredQualityReviewComplete, requiredQualityReview } from "./required-quality-review.js";
+import { assertIssueCompletionActorAllowed } from "./issue-review-policy.js";
 import { instanceSettingsService } from "./instance-settings.js";
 import { redactCurrentUserText } from "../log-redaction.js";
 import { redactSensitiveText } from "../redaction.js";
@@ -13806,6 +13807,13 @@ export function issueService(db: Db) {
         }
         if (beforeLockedUpdate) {
           await beforeLockedUpdate(tx, receiptExisting, patch);
+        }
+        const changesReviewPolicy = issueData.reviewPolicy !== undefined && issueData.reviewPolicy !== receiptExisting.reviewPolicy;
+        if (actorAgentId && (changesReviewPolicy || (patch.status === "done" && receiptExisting.status !== "done"))) {
+          await assertIssueCompletionActorAllowed(tx as Db, {
+            issue: receiptExisting,
+            actor: { type: "agent", id: actorAgentId },
+          });
         }
         if (issueData.executionPolicy !== undefined) assertQualityReviewPolicyMutation({ previousPolicy: receiptExisting.executionPolicy, nextPolicy: issueData.executionPolicy, actorAgentId, actorUserId });
         if ((patch.status ?? receiptExisting.status) === "done" &&
