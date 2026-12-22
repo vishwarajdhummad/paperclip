@@ -46,3 +46,14 @@ Append only. Newest entry last.
 - The co-author line was removed from the 8 loop commits on `main`. Content, authors and dates are unchanged, and
   commits from upstream and from PR #24188 keep their ids. Ids cited above were updated.
 - This was a one-time exception to the brief's rule against rewriting pushed history.
+
+## 2026-12-22, iteration 4: K4 (in progress), parallel work prepared
+
+- **Upstream verdict:** #13744 matches K4 exactly and is open; no PR addresses it.
+- **K4 Task 1:** the task service refuses an agent that closes a task against its review policy. Commit `9b4c466839`, pushed. 23 of the 25 new tests failed on the old code; the other two pin what must stay allowed.
+- **Checks on that commit:** the guard's own file passes, 31 of 31. The wider run (ten test files, 699 tests, and the server type-check) passed just before the last wording change; its repeat on this commit was still running when this was written.
+- **K1 reopened:** the operator reported it again.
+- **Prepared, not started:** four worktrees and branches for K1, K2, K3 and K5, the shared brief and the shared queue (`heavy.test.mjs`: 6 of 6).
+- **Not run:** `pnpm verify`, UI type-check, build, any Demo Company scenario for K4.
+- **PR:** none. **`main`:** unchanged at `93797fe7d4`.
+- **Next:** `HANDOFF.md`.

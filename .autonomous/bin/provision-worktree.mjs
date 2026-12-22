@@ -37,4 +37,8 @@ for (const plugin of plugins) {
 
 const build = spawnSync(process.execPath, ["scripts/ensure-plugin-build-deps.mjs"], { cwd: worktree, stdio: "inherit" });
 if (build.status !== 0) throw new Error("The plugin SDK build failed");
+
+// Server type-checks import the runner package from its build output.
+const runner = spawnSync("pnpm --filter @paperclipai/paperclip-runner run build:typescript", { cwd: worktree, shell: true, encoding: "utf8" });
+if (runner.status !== 0) throw new Error(`The runner build failed:\n${runner.stdout.slice(-2000)}${runner.stderr.slice(-2000)}`);
 console.log(`Ready: ${worktree} (${linked} SDK links created, ${plugins.length} plugins checked)`);
