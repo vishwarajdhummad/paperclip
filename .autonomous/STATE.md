@@ -2,7 +2,7 @@
 
 - **current_phase:** `phase_1_known_issues`
 - **iteration_count:** 2
-- **active_item:** K1. Stage: systematic debugging (root cause). Retries: 0. Worktree `.claude/worktrees/k1-workspace-reuse`, detached at `upstream/master`; no topic branch yet. Notes: `SPECS/K1.md`.
+- **active_item:** K1. Stage: verifying open PR #24188 live. Retries: 0. Worktree `.claude/worktrees/k1-workspace-reuse`, detached at `upstream/master` `53b3338254`, no code changes. Do the "Next steps" in `SPECS/K1.md`.
 - **last_merged:** nothing yet
 - **counters:** todo 4, in_progress 1, merged 0, covered_by_open_pr 0, resolved_upstream 0, blocked 0
 

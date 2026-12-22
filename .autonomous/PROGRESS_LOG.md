@@ -18,3 +18,11 @@ Append only. Newest entry last.
 - **PR:** none
 - **`origin/main`:** the commit that adds this entry
 - **Next item:** K1
+
+## 2026-12-22, iteration 2: K1 (in progress)
+
+- **Upstream verdict:** no issue reports K1's symptom. #24170 has the same root cause; open PR #24188 targets it.
+- **Demo Company:** baseline measured on unmodified `53b3338254`; table in `SPECS/K1.md`. K1's second branch was not observed.
+- **Automated:** `guards.test.mjs` 6 of 6. No product code changed, so no repository tests were run.
+- **PR:** none. **Merged to `main`:** loop files only.
+- **Next:** test PR #24188 live.
