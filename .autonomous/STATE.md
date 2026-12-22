@@ -2,22 +2,25 @@
 
 - **current_phase:** `phase_1_known_issues`
 - **iteration_count:** 3
-- **active_item:** none. Next is K4: start with section 3 of the brief. The provisioned worktree `.claude/worktrees/k1-workspace-reuse` has no changes and can be reused for it.
+- **active_item:** K4, `in_progress`. Branch `fix/review-policy-guards-completion` in the worktree `.claude/worktrees/k1-workspace-reuse` (the folder keeps its old name). Spec and plan: `SPECS/K4.md`.
 - **last_merged:** K1, upstream PR #24188, as `447a80a5a4`
-- **counters:** todo 4, in_progress 0, merged 0, covered_by_open_pr 1, resolved_upstream 0, blocked 0
+- **counters:** todo 3, in_progress 1, merged 0, covered_by_open_pr 1, resolved_upstream 0, blocked 0
 
 ## Repository
 
 - **upstream_default_branch:** `master`
 - **`upstream`:** `paperclipai/paperclip`, fetch only. Its push URL is set to an invalid address on purpose.
 - **`origin`:** the authenticated fork. It was created with the default branch only.
-- **`main`** is checked out in the worktree `.claude/worktrees/main`, relative to the primary checkout. The primary checkout stays on `master`: the operator runs a dev server from it, and switching its branch would restart that server.
+- **`main`** gets no new commits or merges since 2026-12-22, on the operator's instruction. It stays at `93797fe7d4`.
+- **`chore/autonomous-loop`** holds `.autonomous/`: state, specs and demo scripts. It is checked out in `.claude/worktrees/main`; only the folder name still says `main`. The primary checkout stays on `master`: the operator runs a dev server from it, and switching its branch would restart that server.
 - **Topic branches** each get a worktree:
   `git worktree add --no-track -b fix/<slug> .claude/worktrees/<slug> upstream/master`, then
   `node .autonomous/bin/provision-worktree.mjs .claude/worktrees/<slug>`.
 
 ## Working rules decided so far
 
+- **One branch and one upstream PR per issue.** The operator decided this on 2026-12-22: no work is committed to `main`. This replaces the brief's step of merging finished branches into it. A branch that needs an unmerged one is cut from that branch, and its PR says so.
+- **`pr_open` counts as finished** for moving on: our upstream PR is open and its checks pass. This is the loop's reading of the instruction above, because nothing reaches `merged` through `main` any more.
 - **Commit email:** the git config address is a regular one and the fork is public. Commit with the account's GitHub noreply address instead:
   `git -c user.email="$(gh api user -q '"\(.id)+\(.login)@users.noreply.github.com"')" commit`
 - **No AI attribution** in commits or PR footers: no `Co-Authored-By` line and no "Generated with" line. The operator
