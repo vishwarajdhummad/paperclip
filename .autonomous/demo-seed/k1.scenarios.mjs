@@ -14,8 +14,13 @@ const branches = () => git(seeded.checkout, "for-each-ref", "refs/heads", "--for
 const reports = async (issue) =>
   (await api(demo, `/issues/${issue.id}/comments`)).filter((comment) => /^Committed \w+ on branch /.test(comment.body));
 const say = (issue, body, extra = {}) => api(demo, `/issues/${issue.id}/comments`, { method: "POST", body: { body, ...extra } });
-const waitForReports = (issue, count) =>
-  waitFor(`${issue.identifier} to report ${count} runs`, async () => (await reports(issue)).length >= count, RUN_TIMEOUT_MS, 500);
+const failures = (issue) => sql(demo, "select error_code, left(error, 160) as error from heartbeat_runs where context_snapshot->>'issueId' = $1 and status = 'failed' order by created_at", [issue.id]);
+const waitForReports = async (issue, count, allowedFailures = 0) =>
+  waitFor(`${issue.identifier} to report ${count} runs`, async () => {
+    const failed = await failures(issue);
+    if (failed.length > allowedFailures) throw new Error(`run failed: ${failed.at(-1).error_code}: ${failed.at(-1).error}`);
+    return (await reports(issue)).length >= count;
+  }, RUN_TIMEOUT_MS, 500);
 const workspaceOf = async (issue) =>
   (await sql(demo, "select w.id, w.cwd, w.branch_name, w.status from issues i left join execution_workspaces w on w.id = i.execution_workspace_id where i.id = $1", [issue.id]))[0];
 
@@ -30,9 +35,10 @@ async function createTask(title, { agent = "builder", description = "", expectRe
 
 async function commentInTurn(issue, count, extra) {
   const before = (await reports(issue)).length;
+  const allowed = (await failures(issue)).length;
   for (let index = 1; index <= count; index += 1) {
     await say(issue, `Follow-up ${index}`, extra);
-    await waitForReports(issue, before + index);
+    await waitForReports(issue, before + index, allowed);
   }
 }
 
@@ -66,8 +72,18 @@ const scenarios = {
     await commentInTurn(issue, 2);
     return issue;
   },
+  async everyRunFails() {
+    const issue = await createTask("K1 every run fails", { agent: "tester", description: "demo-fail: always", expectReport: false });
+    for (const expected of [1, 2, 3]) {
+      await waitFor(`${issue.identifier} to fail ${expected} runs`, async () => (await failures(issue)).length >= expected, RUN_TIMEOUT_MS, 500);
+      if (expected < 3) await say(issue, `After failure ${expected}`);
+    }
+    return issue;
+  },
   async deletedFolder() {
     const issue = await createTask("K1 deleted folder", { agent: "tester" });
+    await waitFor("the first run to end", async () =>
+      (await sql(demo, "select 1 from heartbeat_runs where context_snapshot->>'issueId' = $1 and status = 'succeeded'", [issue.id])).length > 0, RUN_TIMEOUT_MS, 500);
     fs.rmSync((await workspaceOf(issue)).cwd, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
     await commentInTurn(issue, 2);
     return issue;

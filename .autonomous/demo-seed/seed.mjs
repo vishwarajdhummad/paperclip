@@ -34,16 +34,19 @@ function stableUuid(name) {
 function ensureFixtureRepo(demo) {
   const origin = path.join(demo.fixtureDir, "origin.git");
   const checkout = path.join(demo.fixtureDir, "web-app");
+  const repoUrl = pathToFileURL(origin).href;
   if (!fs.existsSync(path.join(checkout, ".git"))) {
     fs.mkdirSync(demo.fixtureDir, { recursive: true });
     git(demo.fixtureDir, "init", "--bare", "-b", "main", origin);
-    git(demo.fixtureDir, "clone", origin, checkout);
+    git(demo.fixtureDir, "clone", repoUrl, checkout);
     fs.writeFileSync(path.join(checkout, "README.md"), "Demo web app\n");
     git(checkout, "add", ".");
     git(checkout, "-c", "user.name=Demo Seed", "-c", "user.email=seed@demo.invalid", "commit", "-m", "Initial commit");
     git(checkout, "push", "-u", "origin", "HEAD:main");
   }
-  return { checkout, repoUrl: pathToFileURL(origin).href };
+  // Paperclip refuses to reuse a worktree when this differs from the saved URL.
+  git(checkout, "remote", "set-url", "origin", repoUrl);
+  return { checkout, repoUrl };
 }
 
 export async function seedDemo(demo) {

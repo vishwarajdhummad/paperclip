@@ -1,7 +1,8 @@
 // The Demo Company's scripted agent: a real process-adapter run, no model calls.
 // Each run commits one line on the task's branch and reports the branch in a
 // comment. "demo-finish: <status>" in the task description also sets the status.
-// "demo-fail: first" makes the first run leave an uncommitted file and fail.
+// "demo-fail: first" makes the first run leave an uncommitted file and fail;
+// "demo-fail: always" does that on every run.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 
@@ -22,7 +23,8 @@ const run = await api(`/heartbeat-runs/${PAPERCLIP_RUN_ID}`);
 const issue = await api(`/issues/${run.contextSnapshot.issueId}`);
 process.chdir(run.contextSnapshot.paperclipWorkspace.cwd);
 
-if (/demo-fail:\s*first/.test(issue.description ?? "") && (await api(`/issues/${issue.id}/comments`)).length === 0) {
+const failure = /demo-fail:\s*(first|always)/.exec(issue.description ?? "")?.[1];
+if (failure === "always" || (failure === "first" && !(await api(`/issues/${issue.id}/comments`)).some((entry) => entry.authorType === "user" || /^Committed /.test(entry.body)))) {
   fs.writeFileSync("unfinished.txt", "left by a failed run\n");
   throw new Error("demo failure");
 }

@@ -82,6 +82,10 @@ export function serverEnv(demo, base = process.env, ui = "off") {
     HEARTBEAT_SCHEDULER_INTERVAL_MS: "10000",
     GIT_TERMINAL_PROMPT: "0",
     GCM_INTERACTIVE: "never",
+    // The demo directory is deep enough to pass Windows' 260 character limit.
+    GIT_CONFIG_COUNT: "1",
+    GIT_CONFIG_KEY_0: "core.longpaths",
+    GIT_CONFIG_VALUE_0: "true",
   };
 }
 
