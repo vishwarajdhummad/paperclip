@@ -51,7 +51,7 @@ Append only. Newest entry last.
 
 - **Upstream verdict:** #13744 matches K4 exactly and is open; no PR addresses it.
 - **K4 Task 1:** the task service refuses an agent that closes a task against its review policy. Commit `9b4c466839`, pushed. 23 of the 25 new tests failed on the old code; the other two pin what must stay allowed.
-- **Checks on that commit:** the guard's own file passes, 31 of 31. The wider run (ten test files, 699 tests, and the server type-check) passed just before the last wording change; its repeat on this commit was still running when this was written.
+- **Checks on that commit:** ten test files, 730 tests, all passed (31 of them are the guard's own file), and the server type-check passed. Not run yet: `pnpm verify`, the UI type-check, the build and any live demo scenario. Those belong to Task 6.
 - **K1 reopened:** the operator reported it again.
 - **Prepared, not started:** four worktrees and branches for K1, K2, K3 and K5, the shared brief and the shared queue (`heavy.test.mjs`: 6 of 6).
 - **Not run:** `pnpm verify`, UI type-check, build, any Demo Company scenario for K4.

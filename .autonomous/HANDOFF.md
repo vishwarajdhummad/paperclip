@@ -28,7 +28,7 @@ The four new branches were cut from `upstream/master` at `7729c354ee` and exist 
 
 An agent could close a task that needs human approval by going straight from `in_progress` to `done`. This is now refused at the final write in the task service. The new tests failed on the old code and pass now.
 
-**Checks on commit `9b4c466839`:** the guard's own file passes, 31 of 31. The wider run (ten test files, 699 tests, and the server type-check) passed just before the last wording change; its repeat on this commit was still running when this was written.
+**Checks on commit `9b4c466839`:** ten test files, 730 tests, all passed (31 of them are the guard's own file), and the server type-check passed. Not run yet: `pnpm verify`, the UI type-check, the build and any live demo scenario. Those belong to Task 6.
 
 Three rules changed while building it. `SPECS/K4.md` has the details and the facts needed for Tasks 2 to 5.
 
