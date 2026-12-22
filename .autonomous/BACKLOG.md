@@ -3,12 +3,12 @@
 Statuses: `todo`, `in_progress`, `merged`, `covered_by_open_pr`, `resolved_upstream`, `blocked`.
 Work order for Phase 1: K1, K4, K2, K3, K5.
 
-Issue numbers below come from the loop brief. **None has been read or audited yet.**
+Candidate numbers come from the loop brief. Only K1's have been read.
 Run section 3 of the brief for an item before designing it.
 
 | ID | Phase | Type | Priority | Status | Upstream issue(s) | Audited open PR(s) | Raised PR URL | Branch | Retries | Summary and acceptance criteria | Verification evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| K1 | 1 | bug | P0 | todo | Candidates: #20469, #18663, #14842, #12622, #16666 | none yet | - | - | 0 | A new branch is created for every comment. Follow-up comments reuse the task's branch and worktree; a fresh task still gets its first branch; concurrent comments and stale or deleted worktrees are handled. | - |
+| K1 | 1 | bug | P0 | in_progress | No exact match. Nearest: #20469, #10497, #16638 (see `SPECS/K1.md`) | #20490, #24240, #26416, #11914 read in summary only | - | - | 0 | A new branch is created for every comment. Follow-up comments reuse the task's branch and worktree; a fresh task still gets its first branch; concurrent comments and stale or deleted worktrees are handled. | - |
 | K4 | 1 | bug / safety | P0 | todo | Candidates: #2496, #12325, #17020, #4739, #13176 | none yet | - | - | 0 | Tasks reach `done` without human review. One guard requires a recorded human approval; every shortcut is rejected and logged. | - |
 | K2 | 1 | bug / workflow | P0 | todo | Candidates: #2496, #3532, #1280 | none yet | - | - | 0 | Sub-tasks enter review ahead of the parent. The parent enters `in_review` atomically, only after all descendants finish; reopened, failed and cancelled sub-tasks are handled. Depends on K4's guard. | - |
 | K3 | 1 | gap / feature | P1 | todo | Candidates: #12325, #3921, #23179, #9049 | none yet | - | - | 0 | Commenting gaps in the UI, including review-stage comments. View, write and submit with loading, validation and error states. Depends on K1 and K4. | - |
