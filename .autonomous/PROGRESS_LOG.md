@@ -38,5 +38,11 @@ Append only. Newest entry last.
   window during a full scenario run.
 - **Typecheck:** `pnpm --filter @paperclipai/server typecheck` passed on `main`.
 - **Not run:** `pnpm verify`, build, `smoke.test.mjs`, `ui.test.mjs`.
-- **PR:** none. **`origin/main`:** upstream synced to `5bf308cfc6`, then #24188 merged as `80bbb859e7`.
+- **PR:** none. **`origin/main`:** upstream synced to `5bf308cfc6`, then #24188 merged as `447a80a5a4`.
 - **Next:** K4
+
+## 2026-12-22: history rewritten at the operator's request
+
+- The co-author line was removed from the 8 loop commits on `main`. Content, authors and dates are unchanged, and
+  commits from upstream and from PR #24188 keep their ids. Ids cited above were updated.
+- This was a one-time exception to the brief's rule against rewriting pushed history.

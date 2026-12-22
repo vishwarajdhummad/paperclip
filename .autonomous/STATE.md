@@ -3,7 +3,7 @@
 - **current_phase:** `phase_1_known_issues`
 - **iteration_count:** 3
 - **active_item:** none. Next is K4: start with section 3 of the brief. The provisioned worktree `.claude/worktrees/k1-workspace-reuse` has no changes and can be reused for it.
-- **last_merged:** K1, upstream PR #24188, as `80bbb859e7`
+- **last_merged:** K1, upstream PR #24188, as `447a80a5a4`
 - **counters:** todo 4, in_progress 0, merged 0, covered_by_open_pr 1, resolved_upstream 0, blocked 0
 
 ## Repository
@@ -20,6 +20,8 @@
 
 - **Commit email:** the git config address is a regular one and the fork is public. Commit with the account's GitHub noreply address instead:
   `git -c user.email="$(gh api user -q '"\(.id)+\(.login)@users.noreply.github.com"')" commit`
+- **No AI attribution** in commits or PR footers: no `Co-Authored-By` line and no "Generated with" line. The operator
+  decided this on 2026-12-22. The PR template's required "Model Used" section is still filled in truthfully.
 - **Branch names:** `CONTRIBUTING.md` bans internal ticket ids in branch names, so branches that become upstream PRs drop the `k1-` style prefix.
 - **Upstream PRs** must fill in every section of the PR template, contain no code comments, and not push a source file past 1,000 lines. Feature PRs that were not discussed first may be closed, which matters for K3 and K5.
 - **Never open windows** on the operator's desktop. Start background programs through `demo-seed/launch.mjs`, not with `detached: true` alone.
