@@ -1,0 +1,32 @@
+# Backlog
+
+Statuses: `todo`, `in_progress`, `merged`, `covered_by_open_pr`, `resolved_upstream`, `blocked`.
+Work order for Phase 1: K1, K4, K2, K3, K5.
+
+Issue numbers below come from the loop brief. **None has been read or audited yet.**
+Run section 3 of the brief for an item before designing it.
+
+| ID | Phase | Type | Priority | Status | Upstream issue(s) | Audited open PR(s) | Raised PR URL | Branch | Retries | Summary and acceptance criteria | Verification evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| K1 | 1 | bug | P0 | todo | Candidates: #20469, #18663, #14842, #12622, #16666 | none yet | - | - | 0 | A new branch is created for every comment. Follow-up comments reuse the task's branch and worktree; a fresh task still gets its first branch; concurrent comments and stale or deleted worktrees are handled. | - |
+| K4 | 1 | bug / safety | P0 | todo | Candidates: #2496, #12325, #17020, #4739, #13176 | none yet | - | - | 0 | Tasks reach `done` without human review. One guard requires a recorded human approval; every shortcut is rejected and logged. | - |
+| K2 | 1 | bug / workflow | P0 | todo | Candidates: #2496, #3532, #1280 | none yet | - | - | 0 | Sub-tasks enter review ahead of the parent. The parent enters `in_review` atomically, only after all descendants finish; reopened, failed and cancelled sub-tasks are handled. Depends on K4's guard. | - |
+| K3 | 1 | gap / feature | P1 | todo | Candidates: #12325, #3921, #23179, #9049 | none yet | - | - | 0 | Commenting gaps in the UI, including review-stage comments. View, write and submit with loading, validation and error states. Depends on K1 and K4. | - |
+| K5 | 1 | feature | P1 | todo | Candidates: #11547, #15387, #11024 | none yet | - | - | 0 | Priority cannot be set in the UI. Operator-configurable controls, filtering, sorting and a queue order that does not starve lower bands. | - |
+
+## Starting points found during bootstrap
+
+Read from the code at `b412ef4716`; line numbers will drift.
+
+- **K1:** `realizeExecutionWorkspace` in `server/src/services/workspace-runtime.ts:3496` creates task branches and worktrees.
+- **K4:** `ISSUE_REVIEW_POLICIES` (`anyone`, `not_creator`, `human_only`) already exists at `packages/shared/src/constants.ts:227`, next to `executionPolicy.stages`. Find out why these do not cover the reported cases before adding a guard.
+- **K4:** in `local_trusted` mode, any request without an agent token acts as the human `local-board` (`server/src/middleware/auth.ts:352`). Decide whether that counts as a bypass.
+- **K2:** child creation accepts `blockParentUntilDone` (`packages/shared/src/validators/issue.ts:1061`). Agents may create only one level of children; board users have no limit.
+- **K5:** the priority UI is hidden on purpose by `SHOW_TASK_PRIORITY_UI = false` (`ui/src/lib/ui-flags.ts:22`). Data, API and filters are intact.
+
+## Phase 2 leads
+
+Seen while building the demo. Not yet searched upstream, so they have no ids.
+
+- **Stopping the server on Windows can orphan a Postgres worker that keeps the port.** Observed once: the postmaster was gone but its `io_worker` child still held the listening socket and `postmaster.pid` remained. `embedded-postgres` stops with `taskkill /f /t`, called from `server/src/embedded-postgres-supervisor.ts:89`.
+- **`pnpm install` exits 1 on Windows without symlink rights.** `scripts/link-plugin-dev-sdk.mjs:96` creates a `dir` symlink where a junction would work. It also deletes an existing junction before failing. Reproduced on every install.
